@@ -1,0 +1,92 @@
+:root {
+  --bg: #f4f6f4; --panel: #fff; --ink: #14272c; --soft: #52686c; --line: #cfdad8;
+  --river: #0b5563; --board: #071c21; --lamp: #ffb52e; --code: #0c252b; --mark: #fff3d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b1a1e; --panel: #11262c; --ink: #e3ebe9; --soft: #9db2b4; --line: #26434a; --river: #7fcfdb; --mark: #33290f; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.75 "Hind Siliguri", "Nirmala UI", system-ui, sans-serif; }
+a { color: var(--river); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+main:focus { outline: none; }
+
+[data-language="en"] main [lang="bn"], [data-language="en"] nav [lang="bn"],
+[data-language="bn"] main [lang="en"], [data-language="bn"] nav [lang="en"],
+body:not([data-language="both"]) .dot { display: none; }
+
+.top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 1rem; padding: .5rem 1rem; background: var(--board); color: #e3ebe9; }
+.brand { color: inherit; text-decoration: none; font-weight: 700; margin-right: auto; }
+.brand span { color: var(--lamp); }
+#menu { display: none; }
+.top button { background: none; border: 1px solid #3a5a61; border-radius: .35rem; padding: .15rem .65rem; }
+.top button[aria-pressed="true"] { background: var(--lamp); border-color: var(--lamp); color: #1d1300; }
+.languages { display: flex; gap: .3rem; }
+
+.layout { display: grid; grid-template-columns: 17rem minmax(0, 1fr); }
+nav { position: sticky; top: 3.2rem; height: calc(100vh - 3.2rem); overflow-y: auto; padding: 1rem .75rem 2rem; border-right: 1px solid var(--line); }
+nav h2 { font-size: .9rem; color: var(--soft); margin: 1.2rem .5rem .3rem; }
+nav a { display: grid; grid-template-columns: 1.7rem 1fr; line-height: 1.4; padding: .35rem .5rem; border-radius: .35rem; color: var(--ink); text-decoration: none; font-size: .95rem; }
+nav a:hover { background: var(--panel); }
+nav a[aria-current] { background: var(--river); color: var(--bg); }
+nav a > b { font-weight: 600; font-variant-numeric: tabular-nums; }
+nav a.done > b { color: #2e8b57; }
+nav a.done[aria-current] > b { color: inherit; }
+nav a span span { display: block; }
+
+main { padding: 1.75rem 1.5rem 5rem; max-width: 50rem; width: 100%; margin: 0 auto; }
+.board { background: var(--board); color: #e3ebe9; border-radius: .5rem; padding: 1.5rem 1.6rem; margin-bottom: 1.5rem; }
+.board h1 { font: 700 clamp(1.6rem, 4.5vw, 2.4rem)/1.35 "Noto Serif Bengali", Georgia, serif; margin: .2rem 0 .6rem; }
+.board h1 span[lang] { display: block; }
+.board h1 .dot { display: none; }
+.board .count { font: 700 1.05rem/1.6 "JetBrains Mono", "Hind Siliguri", monospace; color: var(--lamp); }
+.board p { margin: .2rem 0; color: #b9cccd; }
+h2 { font: 700 1.4rem/1.45 "Noto Serif Bengali", Georgia, serif; margin: 2.6rem 0 .6rem; }
+.dot { color: var(--soft); }
+.story { font-family: "Noto Serif Bengali", Georgia, serif; line-height: 1.9; }
+[data-language="both"] main div[lang="bn"] { color: color-mix(in srgb, var(--ink) 84%, var(--river)); }
+[data-language="both"] .story div[lang="bn"] { border-top: 1px solid var(--line); margin-top: 1.4rem; padding-top: .4rem; }
+code { font: .9em "JetBrains Mono", Consolas, monospace; background: color-mix(in srgb, var(--river) 13%, transparent); padding: .08em .3em; border-radius: .25em; overflow-wrap: anywhere; }
+
+.code, .output, .result { margin: 1rem 0; border-radius: .45rem; overflow: hidden; }
+.code { background: var(--code); color: #dbe7e6; }
+.code header { display: flex; justify-content: space-between; align-items: center; padding: .35rem .5rem .35rem 1rem; color: #93adb0; font-size: .85rem; border-bottom: 1px solid #1f434b; min-height: 2.5rem; }
+.run { background: var(--lamp); color: #1d1300; border: 0; border-radius: .3rem; font-weight: 700; padding: .1rem 1rem; }
+pre, code { font-variant-ligatures: none; }
+pre { margin: 0; padding: .9rem 1rem; overflow-x: auto; font: .9rem/1.65 "JetBrains Mono", Consolas, "Nirmala UI", monospace; tab-size: 2; }
+.code code { display: block; background: none; padding: 0; font: inherit; white-space: pre; overflow-wrap: normal; min-width: max-content; }
+.code i { font-style: normal; } .code .c { color: #8aa5a8; } .code .s { color: #a8dba0; } .code .k { color: #ffc861; } .code .n { color: #8fd3f0; }
+.output, .result { border: 1px solid var(--line); background: var(--panel); }
+.output { margin-top: -.6rem; }
+.output > b, .result > b { display: block; padding: .3rem 1rem 0; font-size: .85rem; color: var(--soft); }
+.output pre, .result pre { padding-top: .3rem; white-space: pre-wrap; }
+.result { border-color: var(--lamp); }
+.result iframe { display: block; width: 100%; height: 15rem; border: 0; background: #fff; resize: vertical; }
+
+.diagram { margin: 1.5rem 0; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .45rem; overflow-x: auto; text-align: center; }
+.diagram pre { display: inline-block; text-align: left; font-size: .8rem; }
+.diagram svg { min-width: min(100%, 24rem); }
+.table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; margin: .8rem 0; }
+th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; } th { color: var(--soft); }
+details { border: 1px solid var(--line); border-radius: .45rem; padding: .4rem 1rem; margin: .6rem 0 1.2rem; background: var(--panel); }
+summary { cursor: pointer; font-weight: 600; color: var(--river); }
+.caution ul { background: var(--mark); border-radius: .45rem; padding: .8rem 1rem .8rem 2.2rem; }
+.foot { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.foot button { background: var(--river); color: var(--bg); border: 0; border-radius: .4rem; padding: .5rem 1.1rem; font-weight: 600; }
+.start { display: inline-block; background: var(--lamp); color: #1d1300; font-weight: 700; padding: .5rem 1.2rem; border-radius: .4rem; text-decoration: none; margin-top: .8rem; }
+
+@media (max-width: 56rem) {
+  .layout { display: block; }
+  #menu { display: block; }
+  nav { display: none; position: fixed; inset: 3.2rem 0 0; height: auto; z-index: 2; background: var(--bg); }
+  nav.open { display: block; }
+  main { padding: 1rem 1rem 4rem; }
+  .brand span { display: none; }
+}
+@media (max-width: 30rem) {
+  .top { gap: .5rem; padding: .5rem; font-size: .88rem; }
+  .brand { font-size: 0; }
+  .top button { padding: .15rem .45rem; }
+}

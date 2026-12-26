@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 7: Fare calculator</title>
+<style>
+  body { font: 1.05rem/1.6 system-ui, "Nirmala UI", sans-serif; max-width: 26rem; margin: 2rem auto; padding: 0 1rem; color: #12262b; background: #f3f6f5; }
+  form { display: grid; gap: 1rem; }
+  label { display: grid; gap: .25rem; }
+  input, select, button { font: inherit; padding: .55rem .7rem; border: 1px solid #8aa3a5; border-radius: .4rem; background: #fff; color: inherit; }
+  button { background: #0c4a55; color: #fff; border-color: #0c4a55; cursor: pointer; }
+  output { display: block; margin-top: 1.25rem; font-size: 1.3rem; font-weight: 600; min-height: 2rem; }
+</style>
+</head>
+<body>
+<h1>Fare calculator<br><small lang="bn">ভাড়ার ক্যালকুলেটর</small></h1>
+<form id="form">
+  <label>Class · শ্রেণি
+    <select name="travelClass">
+      <option value="deck">Deck · ডেক</option>
+      <option value="chair">Chair · চেয়ার</option>
+      <option value="cabin">Cabin · কেবিন</option>
+    </select>
+  </label>
+  <label>Age · বয়স <input name="age" inputmode="numeric" value="30"></label>
+  <label>Seats · সিট <input name="seats" inputmode="numeric" value="2"></label>
+  <label>Storm signal · ঝড়ের সংকেত <input name="signal" type="number" min="0" max="11" value="1"></label>
+  <button>Calculate · হিসাব করুন</button>
+</form>
+<output id="result" for="form"></output>
+
+<script>
+  // The functions are the ones from the lesson.
+  // The last few lines, which read the form, are explained on Days 15 to 17.
+  const SERVICE_CHARGE = 20;
+
+  function baseFareFor(travelClass) {
+    switch (travelClass) {
+      case "deck": return 300;
+      case "chair": return 500;
+      case "cabin": return 1200;
+      default: return null;
+    }
+  }
+
+  function applyAgeRule(fare, age) {
+    if (age < 5) return 0;
+    if (age < 12) return fare / 2;
+    if (age >= 60) return fare * 0.8;
+    return fare;
+  }
+
+  function quote(travelClass, ageText, seatsText, signal) {
+    const age = Number(ageText);
+    const seats = Number(seatsText);
+    const baseFare = baseFareFor(travelClass);
+
+    if (baseFare === null) return "Unknown class: " + travelClass;
+    if (ageText.trim() === "" || Number.isNaN(age) || age < 0) return "Please enter a valid age.";
+    if (!Number.isInteger(seats) || seats < 1) return "Please enter a valid seat count.";
+    if (signal >= 4) return "Trip cancelled: storm signal " + signal;
+
+    const fare = applyAgeRule(baseFare, age);
+    return "Total: " + (fare + SERVICE_CHARGE) * seats + " taka";
+  }
+
+  document.querySelector("#form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { travelClass, age, seats, signal } = event.target.elements;
+    document.querySelector("#result").textContent =
+      quote(travelClass.value, age.value, seats.value, Number(signal.value));
+  });
+</script>
+</body>
+</html>

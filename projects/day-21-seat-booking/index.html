@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 21: Seat booking</title>
+<style>
+  body { font: 1.05rem/1.6 system-ui, "Nirmala UI", sans-serif; max-width: 30rem; margin: 2rem auto; padding: 0 1rem; color: #12262b; background: #f3f6f5; }
+  #map { display: grid; grid-template-columns: repeat(2, 1fr) 1.5rem repeat(2, 1fr); gap: .5rem; margin: 1rem 0; }
+  #map button:nth-child(4n + 3) { grid-column: 4; }
+  button, input { font: inherit; padding: .6rem; border: 1px solid #8aa3a5; border-radius: .4rem; background: #fff; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #d98a00; outline-offset: 2px; }
+  #map [aria-pressed="true"] { background: #f5b83d; border-color: #a86a00; font-weight: 700; }
+  #map button:disabled { background: #d5dddc; color: #64787a; text-decoration: line-through; cursor: not-allowed; }
+  form { display: grid; gap: .75rem; }
+  label { display: grid; gap: .25rem; }
+  form button { background: #0c4a55; color: #fff; border-color: #0c4a55; }
+  #message { min-height: 1.7rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>MV Keya<br><small lang="bn">সিট বেছে নিন</small></h1>
+<div id="map" role="group" aria-label="Seats"></div>
+<p id="summary"></p>
+<form id="form">
+  <label>Name · নাম <input name="name" autocomplete="name"></label>
+  <button>Book · বুক করুন</button>
+</form>
+<p id="message" role="status"></p>
+<button id="reset" type="button">Clear saved data · সব মুছুন</button>
+
+<script>
+  const KEY = "day-21-seats";
+  const FARE = 500;
+  const MAX_SEATS = 4;
+  const seatIds = ["A", "B", "C", "D"].flatMap((row) => [1, 2, 3, 4].map((n) => row + n));
+
+  const map = document.querySelector("#map");
+  const summary = document.querySelector("#summary");
+  const message = document.querySelector("#message");
+  const form = document.querySelector("#form");
+
+  // ---- State: the one source of truth ----
+  const emptyState = () => ({ sold: ["A2", "C3"], picked: [] });
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(saved?.sold) && Array.isArray(saved?.picked)) return saved;
+    } catch (error) {
+      console.warn("Saved seats could not be read. Starting fresh.", error);
+    }
+    return emptyState();
+  }
+
+  let state = loadState();
+
+  function update(changes, text = "") {
+    state = { ...state, ...changes };
+    localStorage.setItem(KEY, JSON.stringify(state));
+    render(text);
+  }
+
+  // ---- Drawing: state in, page out ----
+  function render(text = "") {
+    const focused = document.activeElement?.dataset?.seat;
+    map.replaceChildren(...seatIds.map((id) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = id;
+      button.dataset.seat = id;
+      button.disabled = state.sold.includes(id);
+      button.setAttribute("aria-pressed", state.picked.includes(id));
+      return button;
+    }));
+    // The old buttons are gone, so give keyboard users their place back.
+    if (focused) map.querySelector(`[data-seat="${focused}"]`)?.focus();
+
+    const { picked } = state;
+    summary.textContent = picked.length
+      ? `${picked.join(", ")}: ${picked.length * FARE} taka`
+      : "No seat chosen · কোনো সিট বাছা হয়নি";
+    message.textContent = text;
+  }
+
+  // ---- Events: the only things that change state ----
+  map.addEventListener("click", (event) => {
+    const id = event.target.dataset.seat;
+    if (!id) return;
+    const isPicked = state.picked.includes(id);
+    if (!isPicked && state.picked.length === MAX_SEATS) {
+      render(`You can choose up to ${MAX_SEATS} seats.`);
+      return;
+    }
+    update({ picked: isPicked ? state.picked.filter((s) => s !== id) : [...state.picked, id] });
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = form.elements.name.value.trim();
+    if (state.picked.length === 0) return render("Choose a seat first.");
+    if (name.length < 2) return render("Please write your name.");
+
+    const booked = state.picked;
+    update(
+      { sold: [...state.sold, ...booked], picked: [] },
+      `Thank you, ${name}. Booked: ${booked.join(", ")}.`,
+    );
+    form.reset();
+  });
+
+  document.querySelector("#reset").addEventListener("click", () => {
+    update(emptyState(), "Saved data cleared.");
+  });
+
+  render();
+</script>
+</body>
+</html>

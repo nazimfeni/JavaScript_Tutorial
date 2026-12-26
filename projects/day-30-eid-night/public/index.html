@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 30: Eid night</title>
+<style>
+  body { font: 1.05rem/1.6 system-ui, "Nirmala UI", sans-serif; max-width: 30rem; margin: 2rem auto; padding: 0 1rem; color: #e8efed; background: #08262d; }
+  #map { display: grid; grid-template-columns: repeat(2, 1fr) 1.5rem repeat(2, 1fr); gap: .5rem; margin: 1rem 0; }
+  #map button:nth-child(4n + 3) { grid-column: 4; }
+  button, input { font: inherit; padding: .6rem; border: 1px solid #54777c; border-radius: .4rem; background: #103840; color: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f5b83d; outline-offset: 2px; }
+  #map [aria-pressed="true"] { background: #f5b83d; color: #1d1300; font-weight: 700; }
+  #map button:disabled { color: #7f999c; text-decoration: line-through; cursor: not-allowed; }
+  form { display: grid; gap: .75rem; }
+  label { display: grid; gap: .25rem; }
+  form button { background: #f5b83d; border-color: #f5b83d; color: #1d1300; font-weight: 700; }
+  form button:disabled { opacity: .5; }
+  #message { min-height: 3.4rem; font-weight: 600; }
+</style>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<h1>MV Keya<br><small lang="bn">ঈদের রাত</small></h1>
+<div id="map" role="group" aria-label="Seats"></div>
+<form id="form">
+  <label>Name · নাম <input name="name" autocomplete="name"></label>
+  <button>Book · বুক করুন</button>
+</form>
+<p id="message" role="status">Loading seats...</p>
+</body>
+</html>

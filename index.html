@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Launch: JavaScript in 30 Days</title>
+<meta name="description" content="A 30-day JavaScript course told as one story, in English and Bangla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Serif+Bengali:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-language="both">
+<header class="top">
+  <button id="menu" type="button" aria-expanded="false" aria-controls="days">Days · দিন</button>
+  <a class="brand" href="#home">The Last Launch <span lang="bn">শেষ লঞ্চ</span></a>
+  <div class="languages" role="group" aria-label="Language">
+    <button type="button" data-set="en">English</button>
+    <button type="button" data-set="both">Both</button>
+    <button type="button" data-set="bn">বাংলা</button>
+  </div>
+</header>
+<div class="layout">
+  <nav id="days" aria-label="Days"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

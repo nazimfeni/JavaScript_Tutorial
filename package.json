@@ -1,0 +1,13 @@
+{
+  "name": "javascript-tutorial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 30-day JavaScript course told as one story, in English and Bangla",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test"
+  }
+}
