@@ -51,7 +51,7 @@ Mitu cleans the data, groups it by seat, and asks one question: *which seats wer
 ## The plan · পরিকল্পনা
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Messy rows"] --> B["Clean<br/>trim, upper case, phone"]
   B --> C["Group by seat"]
   C --> D{"More than one<br/>name on a seat?"}

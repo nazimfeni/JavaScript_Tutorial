@@ -118,7 +118,7 @@ Method প্রতিটা জাহাজে আলাদা করে copy �
 </div>
 
 ```mermaid
-flowchart LR
+flowchart TD
   K["keya<br/>name, capacity, cabins"] --> CP["CabinLaunch.prototype<br/>describe"]
   CP --> LP["Launch.prototype<br/>sell, seatsLeft, describe"]
   LP --> OP["Object.prototype<br/>toString"]

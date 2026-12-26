@@ -98,8 +98,8 @@ There are two queues. **Microtasks** (promise callbacks) are all emptied first. 
 ```mermaid
 flowchart LR
   CS["Call stack<br/>running now"] -->|empty?| EL(("Event loop"))
-  EL -->|1. all of them| MQ["Microtasks<br/>promises"]
-  EL -->|2. then one| TQ["Tasks<br/>timers, clicks"]
+  EL -->|first, all of them| MQ["Microtasks<br/>promises"]
+  EL -->|then, one| TQ["Tasks<br/>timers, clicks"]
   MQ --> CS
   TQ --> CS
   W["Helpers<br/>timers, network, files"] --> TQ

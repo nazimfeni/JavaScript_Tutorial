@@ -142,7 +142,7 @@ for (const p of ["017-1234-4417", "+880 1712 344417", " 01712344417 "]) {
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["+880 1712 344417"] -->|remove non-digits| B["8801712344417"]
   B -->|880 at start becomes 0| C["01712344417"]
   C -->|test pattern| D["valid"]

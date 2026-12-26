@@ -76,7 +76,7 @@ C5
 ```
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["Object in memory"] -->|JSON.stringify| B["Text"]
   B -->|setItem| C[("localStorage")]
   C -->|getItem| D["Text or null"]

@@ -75,7 +75,7 @@ It sold **412** tickets.
 </div>
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["All tickets"] -->|filter: cabin only| B["Cabin tickets"]
   B -->|map: take the fare| C["1200, 1200"]
   C -->|reduce: add| D["2400"]
