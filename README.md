@@ -4,6 +4,8 @@ A day-by-day JavaScript course, from the first `console.log` to a tested server,
 
 প্রথম `console.log` থেকে শুরু করে test করা server পর্যন্ত, দিনে দিনে JavaScript শেখা, **ইংরেজি আর বাংলায় বলা একটাই গল্পে**।
 
+**▶ Live site · লাইভ সাইট: https://nazimfeni.github.io/JavaScript_Tutorial/**
+
 ## The story · গল্প
 
 Sadarghat, Dhaka. Thirty days until Eid night. Fifty thousand passengers are coming, and the ticket system is falling apart. Mitu, a junior developer on her first day, has to repair it one bug at a time. And every night at 2:17, someone called **Chhaya** (shadow) writes on the screen: *The count will be wrong.*
@@ -15,7 +17,7 @@ The people, the company and its launches are fictional. চরিত্র, ক�
 ## How to use it · যেভাবে ব্যবহার করবেন
 
 - **Read on GitHub:** open any day below. / **GitHub-এ পড়ুন:** নিচের যেকোনো দিন খুলুন।
-- **Use the course page:** download the repository and open `index.html`. You can switch language, edit and run the examples, and track your progress. Diagrams and web fonts need an internet connection. / **Course page ব্যবহার করুন:** repository নামিয়ে `index.html` খুলুন। ভাষা বদলানো, উদাহরণ বদলে চালানো আর অগ্রগতি রাখা যায়। Diagram আর web font-এর জন্য internet লাগে।
+- **Use the course page:** visit the [live site](https://nazimfeni.github.io/JavaScript_Tutorial/), or download the repository and open `index.html`. You can switch language, edit and run the examples, and track your progress. Diagrams and web fonts need an internet connection. / **Course page ব্যবহার করুন:** [লাইভ সাইটে](https://nazimfeni.github.io/JavaScript_Tutorial/) যান, অথবা repository নামিয়ে `index.html` খুলুন। ভাষা বদলানো, উদাহরণ বদলে চালানো আর অগ্রগতি রাখা যায়। Diagram আর web font-এর জন্য internet লাগে।
 
 Every day has a story, clear explanations, a diagram, code with its output, common mistakes, a mission with a solution, and a quiz.
 
