@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login example</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        background: #eef2f7;
+        color: #1f2937;
+        font-family: system-ui, sans-serif;
+      }
+
+      #loginForm {
+        width: 100%;
+        max-width: 360px;
+        padding: 32px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      input {
+        width: 100%;
+        margin-bottom: 18px;
+        padding: 10px 12px;
+        border: 1px solid #8a94a3;
+        border-radius: 8px;
+        font: inherit;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+        outline: 3px solid #bfdbfe;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #1f2937;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" name="email" value="nazim@gmail.com" />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" value="mypassword123" />
+
+      <label for="otp">OTP</label>
+      <input id="otp" name="otp" value="123456" />
+
+      <button type="submit">Login</button>
+    </form>
+  </body>
+</html>
+
+<script>
+  const CORRECT_OTP = 999999;
+
+  function login(email, password, otp) {
+    if (!email || !password || !otp ) {
+      alert("Please fill in all fields.");
+      return;
+    }
+    console.log(email);
+    console.log(password);
+    console.log(otp);
+
+    if (otp === Number(CORRECT_OTP)) {
+      console.log("OTP is correct. Login successful!");
+    } else {
+      console.log("Wrong OTP. Please try again.");
+    }
+  }
+
+  function handleLogin(event) {
+    event.preventDefault();
+
+    const { email, password, otp } = event.target.elements;
+
+    login(email.value, password.value, Number(otp.value));
+  }
+
+  document.querySelector("#loginForm").addEventListener("submit", handleLogin);
+</script>
